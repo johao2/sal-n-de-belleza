@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════════
+   nav.css
+   Barra de navegación fija y menú móvil
+════════════════════════════════════════════════ */
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 22px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(253, 252, 250, 0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+nav.scrolled { border-color: var(--border); }
+
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--taupe);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--charcoal); }
+
+.nav-cta {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border: 1px solid var(--charcoal);
+  background: transparent;
+  color: var(--charcoal);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  transition: all var(--transition);
+}
+.nav-cta:hover { background: var(--charcoal); color: var(--warm-white); }
+
+/* Hamburguesa móvil */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  width: 22px;
+  height: 1px;
+  background: var(--charcoal);
+}
+
+/* Menú desplegable móvil */
+.mob-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--warm-white);
+  z-index: 99;
+  padding: 90px 24px 40px;
+  border-bottom: 1px solid var(--border);
+}
+.mob-menu.open { display: block; }
+.mob-menu a {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--charcoal);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.mob-menu a:last-child { border: none; }

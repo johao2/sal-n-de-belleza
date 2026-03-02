@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════
+   services.css
+   Grid de tarjetas de servicios
+════════════════════════════════════════════════ */
+
+#servicios { background: var(--cream); }
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+/* Tarjeta individual */
+.service-card {
+  background: var(--warm-white);
+  padding: 40px 36px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  /* Estado inicial para animación de stagger */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: background 0.3s, opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Línea dorada en hover (crece desde la izquierda) */
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover          { background: var(--soft-black); }
+
+.service-card:hover .service-name,
+.service-card:hover .service-price,
+.service-card:hover .service-duration { color: var(--warm-white); }
+.service-card:hover .service-desc     { color: var(--taupe); }
+
+.service-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 28px;
+  font-size: 26px;
+  opacity: 0.7;
+}
+
+.service-name {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  margin-bottom: 12px;
+  transition: color 0.3s;
+}
+
+.service-desc {
+  font-size: 13px;
+  color: var(--taupe);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  transition: color 0.3s;
+}
+
+.service-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-price {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--gold);
+  transition: color 0.3s;
+}
+
+.service-duration {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--taupe);
+  text-transform: uppercase;
+  transition: color 0.3s;
+}

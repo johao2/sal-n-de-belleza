@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════
+   responsive.css
+   Media queries para tablet y móvil
+════════════════════════════════════════════════ */
+
+/* ── Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  nav { padding: 20px 32px; }
+
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .hero-content { padding: 80px 40px; }
+
+  section { padding: var(--section-pad-md); }
+
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .booking-layout { grid-template-columns: 1fr; gap: 48px; }
+
+  .admin-stats { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+
+  .sec-num { right: 32px; font-size: 80px; }
+}
+
+/* ── Móvil (≤ 640px) ── */
+@media (max-width: 640px) {
+  nav { padding: 18px 24px; }
+  .nav-links,
+  .nav-cta    { display: none; }
+  .hamburger  { display: flex; }
+
+  .hero-content { padding: 60px 24px; }
+  section       { padding: var(--section-pad-sm); }
+
+  .services-grid { grid-template-columns: 1fr; }
+
+  .booking-form { padding: 28px 20px; }
+  .form-row     { grid-template-columns: 1fr; }
+  .time-slots-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .admin-stats { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .stat-card   { padding: 22px 18px; }
+
+  .footer-grid   { grid-template-columns: 1fr; }
+  footer         { padding: 48px 24px 32px; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+
+  .modal { padding: 28px 20px; }
+
+  .admin-controls { flex-direction: column; align-items: stretch; }
+  .sec-num        { display: none; }
+}

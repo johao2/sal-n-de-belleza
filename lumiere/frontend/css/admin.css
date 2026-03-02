@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════
+   admin.css
+   Panel de administración oscuro
+════════════════════════════════════════════════ */
+
+#admin { background: var(--soft-black); color: white; }
+#admin .section-label   { color: var(--gold); }
+#admin .section-title   { color: white; }
+#admin .section-subtitle{ color: var(--sand); }
+#admin .sec-num         { color: rgba(255, 255, 255, 0.04); }
+#admin .ornament::before,
+#admin .ornament::after { background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent); }
+
+/* Tarjetas de estadísticas */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 48px;
+}
+.stat-card  { background: rgba(255, 255, 255, 0.04); padding: 32px 28px; }
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 10px;
+}
+.stat-value { font-family: var(--font-serif); font-size: 40px; color: white; }
+.stat-value span { font-size: 18px; color: var(--gold); }
+
+/* Barra de controles */
+.admin-controls {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.admin-filter { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.admin-filter input,
+.filter-select {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+}
+
+.export-btns { display: flex; gap: 12px; }
+.btn-export {
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-export:hover       { background: var(--gold); border-color: var(--gold); }
+.btn-export.excel:hover { background: #217346; border-color: #217346; }
+
+/* Tabla de reservas */
+.table-scroll { overflow-x: auto; }
+
+.reservas-table { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 13px; }
+.reservas-table th {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 400;
+}
+.reservas-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.75);
+  vertical-align: middle;
+}
+.reservas-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+.badge          { display: inline-block; padding: 3px 10px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.badge.confirmed{ background: rgba(201, 169, 110, 0.15); color: var(--gold); }
+
+.btn-del {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--rose);
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+.btn-del:hover { background: var(--rose); color: white; border-color: var(--rose); }
+
+.no-data { text-align: center; padding: 60px 20px; color: var(--taupe); font-size: 14px; }

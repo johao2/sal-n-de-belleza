@@ -1,0 +1,33 @@
+/* ═══════════════════════════════════════════════
+   variables.css
+   Tokens de diseño: colores, tipografía, spacing
+════════════════════════════════════════════════ */
+
+:root {
+  /* Paleta de colores */
+  --cream:       #FAF7F2;
+  --warm-white:  #FDFCFA;
+  --beige:       #EDE8DF;
+  --sand:        #D4C8B5;
+  --taupe:       #9B8E7E;
+  --charcoal:    #2A2520;
+  --soft-black:  #1A1714;
+  --gold:        #C9A96E;
+  --gold-light:  #E8D5B0;
+  --rose:        #D4A5A0;
+  --rose-light:  #F0E0DE;
+  --border:      #E5DDD4;
+
+  /* Tipografía */
+  --font-serif:  'Cormorant Garamond', Georgia, serif;
+  --font-sans:   'DM Sans', system-ui, sans-serif;
+
+  /* Espaciado de secciones */
+  --section-pad:     100px 80px;
+  --section-pad-md:  80px 40px;
+  --section-pad-sm:  60px 24px;
+
+  /* Transiciones */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --transition:  0.25s ease;
+}

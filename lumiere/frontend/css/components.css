@@ -1,0 +1,96 @@
+/* ═══════════════════════════════════════════════
+   components.css
+   Componentes reutilizables: modal, toast
+════════════════════════════════════════════════ */
+
+/* ── Modal de confirmación ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 23, 20, 0.75);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--warm-white);
+  padding: 48px;
+  max-width: 480px;
+  width: 90%;
+  position: relative;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--taupe);
+}
+
+.modal h3    { font-size: 30px; margin-bottom: 8px; }
+.modal > p   { font-size: 14px; color: var(--taupe); margin-bottom: 32px; }
+
+.modal-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.modal-row:last-of-type { border: none; margin-bottom: 24px; }
+.modal-row .lbl { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--taupe); }
+.modal-row .val { color: var(--charcoal); }
+
+/* Botón WhatsApp */
+.btn-wa {
+  width: 100%;
+  padding: 16px;
+  background: #25D366;
+  color: white;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-wa:hover { background: #1aad52; }
+
+/* ── Toast de notificaciones ── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 1000;
+  background: var(--soft-black);
+  color: white;
+  padding: 16px 28px;
+  font-size: 13px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.35s;
+  pointer-events: none;
+  max-width: 320px;
+}
+.toast.show    { transform: translateY(0); opacity: 1; }
+.toast.success { border-left: 3px solid var(--gold); }
+.toast.error   { border-left: 3px solid var(--rose); }

@@ -1,0 +1,222 @@
+/* ═══════════════════════════════════════════════
+   booking.css
+   Sección de reservas: formulario, calendario
+   y selector de horarios
+════════════════════════════════════════════════ */
+
+#reservas { background: var(--warm-white); }
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* Panel informativo izquierdo */
+.booking-info h3 { font-size: 32px; margin-bottom: 20px; }
+.booking-info p  { font-size: 14px; color: var(--taupe); line-height: 1.9; margin-bottom: 32px; }
+
+.booking-hours { border: 1px solid var(--border); padding: 28px; }
+.booking-hours h4 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.hours-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--taupe);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.hours-item:last-child { border-bottom: none; }
+
+/* Formulario */
+.booking-form { background: var(--cream); padding: 48px; }
+
+.form-group  { margin-bottom: 28px; }
+.form-row    { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.form-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 10px;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  background: var(--warm-white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color var(--transition);
+  appearance: none;
+}
+.form-input:focus,
+.form-select:focus { border-color: var(--gold); }
+
+/* ── Calendario personalizado ── */
+.cal-wrap { border: 1px solid var(--border); background: var(--warm-white); overflow: hidden; }
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--beige);
+  border-bottom: 1px solid var(--border);
+}
+.cal-nav {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--taupe);
+  transition: all var(--transition);
+}
+.cal-nav:hover { background: var(--charcoal); color: white; border-color: var(--charcoal); }
+
+.cal-month-lbl {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--charcoal);
+  letter-spacing: 1px;
+}
+
+.cal-body { display: grid; grid-template-columns: repeat(7, 1fr); }
+
+.cal-dow {
+  text-align: center;
+  padding: 10px 2px 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  position: relative;
+  color: var(--charcoal);
+  transition: all 0.15s;
+  margin: 1px;
+  border: 1px solid transparent;
+}
+.cal-day:hover:not(.cal-empty):not(.cal-past):not(.cal-closed) {
+  background: var(--beige);
+  border-color: var(--border);
+}
+.cal-day.cal-selected { background: var(--charcoal) !important; color: white !important; border-color: var(--charcoal) !important; }
+.cal-day.cal-today    { color: var(--gold); font-weight: 500; }
+.cal-day.cal-today::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.cal-day.cal-past,
+.cal-day.cal-closed { color: var(--sand); cursor: not-allowed; }
+.cal-day.cal-empty  { cursor: default; }
+
+/* Punto rosa en días con citas */
+.cal-day.cal-booked::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+.cal-foot {
+  display: flex;
+  gap: 16px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.cal-leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--taupe); }
+.cal-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* ── Selector de horarios ── */
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.slots-placeholder {
+  color: var(--taupe);
+  font-size: 13px;
+  grid-column: 1 / -1;
+  padding: 10px 0;
+}
+
+.time-slot {
+  padding: 10px 6px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--warm-white);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+  color: var(--charcoal);
+  user-select: none;
+}
+.time-slot:hover:not(.occupied):not(.selected) { border-color: var(--gold); color: var(--gold); }
+.time-slot.selected  { background: var(--charcoal); color: white; border-color: var(--charcoal); }
+.time-slot.occupied  { background: var(--beige); color: var(--sand); cursor: not-allowed; text-decoration: line-through; }
+
+.slots-legend { display: flex; gap: 18px; margin-top: 12px; font-size: 11px; color: var(--taupe); }
+.legend-item  { display: flex; align-items: center; gap: 6px; }
+.legend-dot   { width: 10px; height: 10px; border: 1px solid var(--border); }
+.legend-dot.occupied { background: var(--beige); border-color: var(--sand); }
+.legend-dot.selected { background: var(--charcoal); border-color: var(--charcoal); }
+
+/* Botón confirmar */
+.btn-book {
+  width: 100%;
+  padding: 16px;
+  background: var(--charcoal);
+  color: white;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 8px;
+}
+.btn-book:hover    { background: var(--gold); }
+.btn-book:disabled { opacity: 0.35; cursor: not-allowed; background: var(--charcoal); }

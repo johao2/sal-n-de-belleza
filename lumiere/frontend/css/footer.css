@@ -1,0 +1,51 @@
+/* ═══════════════════════════════════════════════
+   footer.css
+════════════════════════════════════════════════ */
+
+footer {
+  background: var(--charcoal);
+  color: var(--sand);
+  padding: 64px 80px 40px;
+  font-size: 13px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 16px;
+}
+.footer-logo span { color: var(--gold); }
+
+.footer-brand p { line-height: 1.8; color: var(--taupe); }
+
+.footer-col h5 {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.footer-col ul  { list-style: none; }
+.footer-col li  { margin-bottom: 10px; }
+.footer-col a   { color: var(--taupe); text-decoration: none; transition: color var(--transition); }
+.footer-col a:hover { color: white; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--taupe);
+  font-size: 12px;
+}
